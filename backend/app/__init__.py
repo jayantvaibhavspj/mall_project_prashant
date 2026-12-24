@@ -1,0 +1,1 @@
+"""SmartMall Backend Package."""

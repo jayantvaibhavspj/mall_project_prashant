@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartmall-postgres
+    environment:
+      POSTGRES_USER: smartmall
+      POSTGRES_PASSWORD: smartmall_password
+      POSTGRES_DB: smartmall_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartmall_pgdata:/var/lib/postgresql/data
+
+volumes:
+  smartmall_pgdata:

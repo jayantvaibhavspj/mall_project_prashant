@@ -1,0 +1,18 @@
+# Python / Backend
+backend/.venv/
+backend/**/__pycache__/
+*.py[cod]
+backend/.pytest_cache/
+backend/*.db
+backend/test_smartmall.db
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
