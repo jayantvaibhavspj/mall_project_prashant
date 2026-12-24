@@ -64,7 +64,7 @@ def test_product_search_and_budget_filter(client):
     assert res.status_code == 200
     items = res.json()
     assert len(items) >= 1
-    assert any(item["store_name"] == "Urban Threadz" for item in items)
+    assert any(item["store_name"] == "Trends Fashion" for item in items)
 
     # Search formal shoes under 1500
     res_shoes = client.get("/api/search/products", params={"q": "formal shoes", "max_price": 1500})
@@ -72,11 +72,11 @@ def test_product_search_and_budget_filter(client):
     shoes = res_shoes.json()
     assert len(shoes) == 1
     assert shoes[0]["price"] <= 1500
-    assert shoes[0]["store_name"] == "Metro Footwear"
+    assert shoes[0]["store_name"] == "Bata Shoes"
 
 
 def test_store_search(client):
-    res = client.get("/api/search/stores", params={"q": "TechZone"})
+    res = client.get("/api/search/stores", params={"q": "Croma"})
     assert res.status_code == 200
     stores = res.json()
     assert len(stores) == 1
@@ -100,13 +100,13 @@ def test_checkpoint_lookup_and_invalid_qr(client):
 
 def test_same_floor_and_multi_floor_routing(client):
     stores = client.get("/api/search/stores").json()
-    urban = next(s for s in stores if s["name"] == "Urban Threadz")
-    techzone = next(s for s in stores if s["name"] == "TechZone Electronics")
+    trends = next(s for s in stores if s["name"] == "Trends Fashion")
+    croma = next(s for s in stores if s["name"] == "Croma Electronics")
 
-    # Same floor: Ground entrance -> Urban Threadz (Ground)
+    # Same floor: Ground entrance -> Trends Fashion (Ground)
     same_res = client.post(
         "/api/route",
-        json={"checkpoint_qr": "QR-G1-ENTRANCE", "store_id": urban["store_id"]},
+        json={"checkpoint_qr": "QR-G1-ENTRANCE", "store_id": trends["store_id"]},
     )
     assert same_res.status_code == 200
     same_data = same_res.json()
@@ -114,10 +114,10 @@ def test_same_floor_and_multi_floor_routing(client):
     assert same_data["total_distance_meters"] > 0
     assert len(same_data["steps"]) >= 2
 
-    # Multi-floor: Ground entrance -> TechZone Electronics (First Floor)
+    # Multi-floor: Ground entrance -> Croma Electronics (First Floor)
     multi_res = client.post(
         "/api/route",
-        json={"checkpoint_qr": "QR-G1-ENTRANCE", "store_id": techzone["store_id"]},
+        json={"checkpoint_qr": "QR-G1-ENTRANCE", "store_id": croma["store_id"]},
     )
     assert multi_res.status_code == 200
     multi_data = multi_res.json()

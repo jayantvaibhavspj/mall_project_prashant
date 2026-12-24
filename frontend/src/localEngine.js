@@ -9,117 +9,128 @@ const MALL = {
 };
 
 const FLOORS = [
-  { id: 1, mall_id: 1, floor_number: 0, label: "Ground Floor", code: "G", map_width: 800, map_height: 460 },
-  { id: 2, mall_id: 1, floor_number: 1, label: "First Floor", code: "F1", map_width: 800, map_height: 460 },
-  { id: 3, mall_id: 1, floor_number: 2, label: "Second Floor", code: "F2", map_width: 800, map_height: 460 },
+  { id: 1, mall_id: 1, floor_number: 0, label: "Ground Floor", code: "G", map_width: 860, map_height: 460 },
+  { id: 2, mall_id: 1, floor_number: 1, label: "First Floor", code: "F1", map_width: 860, map_height: 460 },
+  { id: 3, mall_id: 1, floor_number: 2, label: "Second Floor", code: "F2", map_width: 860, map_height: 460 },
 ];
 
 const NODES = [
   // Ground Floor
-  { id: 1, floor_id: 1, code: "G-QR-ENT", label: "Main Entrance QR", node_type: "checkpoint", x: 90, y: 230 },
-  { id: 2, floor_id: 1, code: "G-J1", label: "West Corridor Junction", node_type: "junction", x: 240, y: 230 },
+  { id: 1, floor_id: 1, code: "G-QR-ENT", label: "Main Entrance QR", node_type: "checkpoint", x: 80, y: 230 },
+  { id: 2, floor_id: 1, code: "G-J1", label: "West Junction", node_type: "junction", x: 220, y: 230 },
   { id: 3, floor_id: 1, code: "G-J2", label: "Central Atrium", node_type: "checkpoint", x: 430, y: 230 },
-  { id: 4, floor_id: 1, code: "G-J3", label: "East Wing Junction", node_type: "junction", x: 610, y: 230 },
-  { id: 5, floor_id: 1, code: "G-LIFT-1", label: "Central Lift Lobby", node_type: "lift", x: 430, y: 380 },
-  { id: 6, floor_id: 1, code: "G-ESC-1", label: "Atrium Escalator", node_type: "escalator", x: 610, y: 380 },
-  { id: 7, floor_id: 1, code: "G-ST-ZARA", label: "Urban Threadz", node_type: "store", x: 240, y: 95 },
-  { id: 8, floor_id: 1, code: "G-ST-BATA", label: "Metro Footwear", node_type: "store", x: 430, y: 95 },
-  { id: 9, floor_id: 1, code: "G-ST-BREW", label: "Bean & Brew Cafe", node_type: "store", x: 710, y: 230 },
+  { id: 4, floor_id: 1, code: "G-J3", label: "East Junction", node_type: "junction", x: 640, y: 230 },
+  { id: 5, floor_id: 1, code: "G-LIFT-1", label: "Central Lift", node_type: "lift", x: 430, y: 390 },
+  { id: 6, floor_id: 1, code: "G-ESC-1", label: "East Escalator", node_type: "escalator", x: 640, y: 390 },
+  { id: 7, floor_id: 1, code: "G-ST-TRENDS", label: "Trends Fashion", node_type: "store", x: 220, y: 90 },
+  { id: 8, floor_id: 1, code: "G-ST-BATA", label: "Bata Shoes", node_type: "store", x: 430, y: 90 },
+  { id: 9, floor_id: 1, code: "G-ST-CHAI", label: "Chai Point", node_type: "store", x: 640, y: 90 },
+  { id: 10, floor_id: 1, code: "G-ST-TITAN", label: "Titan Watch", node_type: "store", x: 220, y: 380 },
+  { id: 11, floor_id: 1, code: "G-ST-APOLLO", label: "Apollo Pharmacy", node_type: "store", x: 770, y: 230 },
 
   // First Floor
-  { id: 10, floor_id: 2, code: "F1-LIFT-1", label: "First Floor Lift Lobby", node_type: "lift", x: 430, y: 380 },
-  { id: 11, floor_id: 2, code: "F1-ESC-1", label: "First Floor Escalator", node_type: "escalator", x: 610, y: 380 },
-  { id: 12, floor_id: 2, code: "F1-J1", label: "Fashion Wing Junction", node_type: "junction", x: 240, y: 230 },
-  { id: 13, floor_id: 2, code: "F1-J2", label: "First Floor Central Hub", node_type: "checkpoint", x: 430, y: 230 },
-  { id: 14, floor_id: 2, code: "F1-J3", label: "Sports & Tech Junction", node_type: "junction", x: 610, y: 230 },
-  { id: 15, floor_id: 2, code: "F1-ST-NIKE", label: "Stride Sports", node_type: "store", x: 240, y: 95 },
-  { id: 16, floor_id: 2, code: "F1-ST-RAYMOND", label: "Classic Formals", node_type: "store", x: 430, y: 95 },
-  { id: 17, floor_id: 2, code: "F1-ST-CROMA", label: "TechZone Electronics", node_type: "store", x: 610, y: 95 },
+  { id: 12, floor_id: 2, code: "F1-LIFT-1", label: "First Floor Lift", node_type: "lift", x: 430, y: 390 },
+  { id: 13, floor_id: 2, code: "F1-ESC-1", label: "First Floor Escalator", node_type: "escalator", x: 640, y: 390 },
+  { id: 14, floor_id: 2, code: "F1-J1", label: "West Junction", node_type: "junction", x: 220, y: 230 },
+  { id: 15, floor_id: 2, code: "F1-J2", label: "Central Hub", node_type: "checkpoint", x: 430, y: 230 },
+  { id: 16, floor_id: 2, code: "F1-J3", label: "Tech Junction", node_type: "junction", x: 640, y: 230 },
+  { id: 17, floor_id: 2, code: "F1-ST-MANYAVAR", label: "Manyavar Store", node_type: "store", x: 220, y: 90 },
+  { id: 18, floor_id: 2, code: "F1-ST-PUMA", label: "Puma Sports", node_type: "store", x: 430, y: 90 },
+  { id: 19, floor_id: 2, code: "F1-ST-CROMA", label: "Croma Electronics", node_type: "store", x: 640, y: 90 },
+  { id: 20, floor_id: 2, code: "F1-ST-FABINDIA", label: "Fabindia Home", node_type: "store", x: 220, y: 380 },
+  { id: 21, floor_id: 2, code: "F1-ST-RELIANCE", label: "Reliance Digital", node_type: "store", x: 770, y: 230 },
 
   // Second Floor
-  { id: 18, floor_id: 3, code: "F2-LIFT-1", label: "Second Floor Lift Lobby", node_type: "lift", x: 430, y: 380 },
-  { id: 19, floor_id: 3, code: "F2-ESC-1", label: "Second Floor Escalator", node_type: "escalator", x: 610, y: 380 },
-  { id: 20, floor_id: 3, code: "F2-J1", label: "Books & Kids Junction", node_type: "junction", x: 240, y: 230 },
-  { id: 21, floor_id: 3, code: "F2-J2", label: "Food Court Plaza", node_type: "checkpoint", x: 430, y: 230 },
-  { id: 22, floor_id: 3, code: "F2-J3", label: "Cinema & Arcade Walk", node_type: "junction", x: 610, y: 230 },
-  { id: 23, floor_id: 3, code: "F2-ST-CROSSWORD", label: "PageTurner Books", node_type: "store", x: 240, y: 95 },
-  { id: 24, floor_id: 3, code: "F2-ST-HAMLEYS", label: "WonderToys", node_type: "store", x: 430, y: 95 },
-  { id: 25, floor_id: 3, code: "F2-ST-SPICE", label: "Spice Garden Kitchen", node_type: "store", x: 610, y: 95 },
+  { id: 22, floor_id: 3, code: "F2-LIFT-1", label: "Second Floor Lift", node_type: "lift", x: 430, y: 390 },
+  { id: 23, floor_id: 3, code: "F2-ESC-1", label: "Second Floor Escalator", node_type: "escalator", x: 640, y: 390 },
+  { id: 24, floor_id: 3, code: "F2-J1", label: "Books Junction", node_type: "junction", x: 220, y: 230 },
+  { id: 25, floor_id: 3, code: "F2-J2", label: "Food Court Plaza", node_type: "checkpoint", x: 430, y: 230 },
+  { id: 26, floor_id: 3, code: "F2-J3", label: "Cinema Junction", node_type: "junction", x: 640, y: 230 },
+  { id: 27, floor_id: 3, code: "F2-ST-CROSSWORD", label: "Crossword Books", node_type: "store", x: 220, y: 90 },
+  { id: 28, floor_id: 3, code: "F2-ST-HAMLEYS", label: "Hamleys Toys", node_type: "store", x: 430, y: 90 },
+  { id: 29, floor_id: 3, code: "F2-ST-HALDIRAM", label: "Haldiram Food", node_type: "store", x: 640, y: 90 },
+  { id: 30, floor_id: 3, code: "F2-ST-BIKANER", label: "Bikaner Sweets", node_type: "store", x: 220, y: 380 },
+  { id: 31, floor_id: 3, code: "F2-ST-PVR", label: "PVR Cinema", node_type: "store", x: 770, y: 230 },
 ];
 
 const EDGES = [
   // Ground
-  { id: 1, from_node_id: 1, to_node_id: 2, weight: 18, edge_type: "walkway", bidirectional: true },
+  { id: 1, from_node_id: 1, to_node_id: 2, weight: 16, edge_type: "walkway", bidirectional: true },
   { id: 2, from_node_id: 2, to_node_id: 3, weight: 22, edge_type: "walkway", bidirectional: true },
   { id: 3, from_node_id: 3, to_node_id: 4, weight: 22, edge_type: "walkway", bidirectional: true },
   { id: 4, from_node_id: 2, to_node_id: 7, weight: 14, edge_type: "walkway", bidirectional: true },
   { id: 5, from_node_id: 3, to_node_id: 8, weight: 14, edge_type: "walkway", bidirectional: true },
-  { id: 6, from_node_id: 4, to_node_id: 9, weight: 12, edge_type: "walkway", bidirectional: true },
-  { id: 7, from_node_id: 3, to_node_id: 5, weight: 15, edge_type: "walkway", bidirectional: true },
-  { id: 8, from_node_id: 4, to_node_id: 6, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 6, from_node_id: 4, to_node_id: 9, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 7, from_node_id: 2, to_node_id: 10, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 8, from_node_id: 4, to_node_id: 11, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 9, from_node_id: 3, to_node_id: 5, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 10, from_node_id: 4, to_node_id: 6, weight: 15, edge_type: "walkway", bidirectional: true },
   // F1
-  { id: 9, from_node_id: 12, to_node_id: 13, weight: 22, edge_type: "walkway", bidirectional: true },
-  { id: 10, from_node_id: 13, to_node_id: 14, weight: 22, edge_type: "walkway", bidirectional: true },
-  { id: 11, from_node_id: 12, to_node_id: 15, weight: 14, edge_type: "walkway", bidirectional: true },
-  { id: 12, from_node_id: 13, to_node_id: 16, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 11, from_node_id: 14, to_node_id: 15, weight: 22, edge_type: "walkway", bidirectional: true },
+  { id: 12, from_node_id: 15, to_node_id: 16, weight: 22, edge_type: "walkway", bidirectional: true },
   { id: 13, from_node_id: 14, to_node_id: 17, weight: 14, edge_type: "walkway", bidirectional: true },
-  { id: 14, from_node_id: 13, to_node_id: 10, weight: 15, edge_type: "walkway", bidirectional: true },
-  { id: 15, from_node_id: 14, to_node_id: 11, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 14, from_node_id: 15, to_node_id: 18, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 15, from_node_id: 16, to_node_id: 19, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 16, from_node_id: 14, to_node_id: 20, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 17, from_node_id: 16, to_node_id: 21, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 18, from_node_id: 15, to_node_id: 12, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 19, from_node_id: 16, to_node_id: 13, weight: 15, edge_type: "walkway", bidirectional: true },
   // F2
-  { id: 16, from_node_id: 20, to_node_id: 21, weight: 22, edge_type: "walkway", bidirectional: true },
-  { id: 17, from_node_id: 21, to_node_id: 22, weight: 22, edge_type: "walkway", bidirectional: true },
-  { id: 18, from_node_id: 20, to_node_id: 23, weight: 14, edge_type: "walkway", bidirectional: true },
-  { id: 19, from_node_id: 21, to_node_id: 24, weight: 14, edge_type: "walkway", bidirectional: true },
-  { id: 20, from_node_id: 22, to_node_id: 25, weight: 14, edge_type: "walkway", bidirectional: true },
-  { id: 21, from_node_id: 21, to_node_id: 18, weight: 15, edge_type: "walkway", bidirectional: true },
-  { id: 22, from_node_id: 22, to_node_id: 19, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 20, from_node_id: 24, to_node_id: 25, weight: 22, edge_type: "walkway", bidirectional: true },
+  { id: 21, from_node_id: 25, to_node_id: 26, weight: 22, edge_type: "walkway", bidirectional: true },
+  { id: 22, from_node_id: 24, to_node_id: 27, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 23, from_node_id: 25, to_node_id: 28, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 24, from_node_id: 26, to_node_id: 29, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 25, from_node_id: 24, to_node_id: 30, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 26, from_node_id: 26, to_node_id: 31, weight: 14, edge_type: "walkway", bidirectional: true },
+  { id: 27, from_node_id: 25, to_node_id: 22, weight: 15, edge_type: "walkway", bidirectional: true },
+  { id: 28, from_node_id: 26, to_node_id: 23, weight: 15, edge_type: "walkway", bidirectional: true },
   // Lifts & Escalators
-  { id: 23, from_node_id: 5, to_node_id: 10, weight: 12, edge_type: "lift", bidirectional: true },
-  { id: 24, from_node_id: 10, to_node_id: 18, weight: 12, edge_type: "lift", bidirectional: true },
-  { id: 25, from_node_id: 6, to_node_id: 11, weight: 18, edge_type: "escalator", bidirectional: true },
-  { id: 26, from_node_id: 11, to_node_id: 19, weight: 18, edge_type: "escalator", bidirectional: true },
+  { id: 29, from_node_id: 5, to_node_id: 12, weight: 12, edge_type: "lift", bidirectional: true },
+  { id: 30, from_node_id: 12, to_node_id: 22, weight: 12, edge_type: "lift", bidirectional: true },
+  { id: 31, from_node_id: 6, to_node_id: 13, weight: 18, edge_type: "escalator", bidirectional: true },
+  { id: 32, from_node_id: 13, to_node_id: 23, weight: 18, edge_type: "escalator", bidirectional: true },
 ];
 
 const CHECKPOINTS = [
   { id: 1, qr_code: "QR-G1-ENTRANCE", label: "Ground Floor - Main Entrance", floor_id: 1, map_node_id: 1 },
   { id: 2, qr_code: "QR-G2-ATRIUM", label: "Ground Floor - Central Atrium", floor_id: 1, map_node_id: 3 },
-  { id: 3, qr_code: "QR-F1-LIFT", label: "First Floor - Lift Lobby", floor_id: 2, map_node_id: 10 },
-  { id: 4, qr_code: "QR-F1-CENTRAL", label: "First Floor - Central Hub", floor_id: 2, map_node_id: 13 },
-  { id: 5, qr_code: "QR-F2-LIFT", label: "Second Floor - Lift Lobby", floor_id: 3, map_node_id: 18 },
-  { id: 6, qr_code: "QR-F2-FOODCOURT", label: "Second Floor - Food Court Plaza", floor_id: 3, map_node_id: 21 },
+  { id: 3, qr_code: "QR-F1-LIFT", label: "First Floor - Lift Lobby", floor_id: 2, map_node_id: 12 },
+  { id: 4, qr_code: "QR-F1-CENTRAL", label: "First Floor - Central Hub", floor_id: 2, map_node_id: 15 },
+  { id: 5, qr_code: "QR-F2-LIFT", label: "Second Floor - Lift Lobby", floor_id: 3, map_node_id: 22 },
+  { id: 6, qr_code: "QR-F2-FOODCOURT", label: "Second Floor - Food Court Plaza", floor_id: 3, map_node_id: 25 },
 ];
 
 const STORES = [
-  { store_id: 1, floor_id: 1, entrance_node_id: 7, name: "Urban Threadz", category: "Apparel", section: "West Wing - Casual Wear", description: "Everyday t-shirts, denim, hoodies, and streetwear." },
-  { store_id: 2, floor_id: 1, entrance_node_id: 8, name: "Metro Footwear", category: "Footwear", section: "Central Zone - Shoes", description: "Formal shoes, sneakers, loafers, and sandals." },
-  { store_id: 3, floor_id: 1, entrance_node_id: 9, name: "Bean & Brew Cafe", category: "Food & Beverage", section: "East Wing - Coffee", description: "Freshly brewed coffee, cold drinks, and quick snacks." },
-  { store_id: 4, floor_id: 2, entrance_node_id: 15, name: "Stride Sports", category: "Sports", section: "West Wing - Activewear", description: "Running shoes, gym wear, cricket gear, and backpacks." },
-  { store_id: 5, floor_id: 2, entrance_node_id: 16, name: "Classic Formals", category: "Apparel", section: "Central Zone - Menswear", description: "Formal shirts, blazers, trousers, and office shoes." },
-  { store_id: 6, floor_id: 2, entrance_node_id: 17, name: "TechZone Electronics", category: "Electronics", section: "East Wing - Gadgets", description: "Smartphones, headphones, chargers, and laptops." },
-  { store_id: 7, floor_id: 3, entrance_node_id: 23, name: "PageTurner Books", category: "Books & Stationery", section: "West Wing - Quiet Corner", description: "Fiction, exam prep books, notebooks, and pens." },
-  { store_id: 8, floor_id: 3, entrance_node_id: 24, name: "WonderToys", category: "Toys & Kids", section: "Central Zone - Kids", description: "Board games, LEGO sets, action figures, and puzzles." },
-  { store_id: 9, floor_id: 3, entrance_node_id: 25, name: "Spice Garden Kitchen", category: "Food & Beverage", section: "East Wing - Food Court", description: "North and South Indian meals, combos, and desserts." },
+  // Ground Floor
+  { store_id: 1, floor_id: 1, entrance_node_id: 7, name: "Trends Fashion", category: "Apparel", section: "West Wing", description: "Daily wear clothes, shirts, kurtis, and jeans." },
+  { store_id: 2, floor_id: 1, entrance_node_id: 8, name: "Bata Shoes", category: "Footwear", section: "Central Zone", description: "Formal shoes, school shoes, sandals, and sneakers." },
+  { store_id: 3, floor_id: 1, entrance_node_id: 9, name: "Chai Point", category: "Food & Beverage", section: "East Wing", description: "Hot masala chai, filter coffee, and snacks." },
+  { store_id: 4, floor_id: 1, entrance_node_id: 10, name: "Titan Watch", category: "Accessories", section: "South Wing", description: "Wrist watches, sunglasses, and gift sets." },
+  { store_id: 5, floor_id: 1, entrance_node_id: 11, name: "Apollo Pharmacy", category: "Health & Care", section: "Entrance East", description: "Medicines, skin care, and daily health items." },
+  // First Floor
+  { store_id: 6, floor_id: 2, entrance_node_id: 17, name: "Manyavar Store", category: "Apparel", section: "West Wing", description: "Kurta sets, wedding wear, and ethnic clothes." },
+  { store_id: 7, floor_id: 2, entrance_node_id: 18, name: "Puma Sports", category: "Sports", section: "Central Zone", description: "Running shoes, track pants, and gym bags." },
+  { store_id: 8, floor_id: 2, entrance_node_id: 19, name: "Croma Electronics", category: "Electronics", section: "East Wing", description: "Phones, headphones, chargers, and laptops." },
+  { store_id: 9, floor_id: 2, entrance_node_id: 20, name: "Fabindia Home", category: "Home & Living", section: "South Wing", description: "Bedsheets, curtains, cotton wear, and decor." },
+  { store_id: 10, floor_id: 2, entrance_node_id: 21, name: "Reliance Digital", category: "Electronics", section: "North East", description: "TVs, speakers, kitchen appliances, and mobiles." },
+  // Second Floor
+  { store_id: 11, floor_id: 3, entrance_node_id: 27, name: "Crossword Books", category: "Books & Stationery", section: "West Wing", description: "Story books, exam guides, pens, and notebooks." },
+  { store_id: 12, floor_id: 3, entrance_node_id: 28, name: "Hamleys Toys", category: "Toys & Kids", section: "Central Zone", description: "Board games, toy cars, soft toys, and puzzles." },
+  { store_id: 13, floor_id: 3, entrance_node_id: 29, name: "Haldiram Food", category: "Food & Beverage", section: "Food Court", description: "Thali meals, chole bhature, samosa, and lassi." },
+  { store_id: 14, floor_id: 3, entrance_node_id: 30, name: "Bikaner Sweets", category: "Food & Beverage", section: "Food Court South", description: "Indian sweets, namkeen, and chaat items." },
+  { store_id: 15, floor_id: 3, entrance_node_id: 31, name: "PVR Cinema", category: "Entertainment", section: "East Wing", description: "Movie screens, ticket counter, and popcorn." },
 ];
 
 const PRODUCTS = [
-  { product_id: 1, name: "Cotton Crewneck T-Shirt", category: "Apparel", brand: "UrbanBasics", size: "XL", color: "Black", description: "100% combed cotton black XL T-shirt, regular fit.", store_name: "Urban Threadz", price: 799, quantity: 14 },
-  { product_id: 2, name: "Oversized Graphic T-Shirt", category: "Apparel", brand: "UrbanBasics", size: "L", color: "White", description: "Relaxed fit white graphic tee.", store_name: "Urban Threadz", price: 999, quantity: 8 },
-  { product_id: 3, name: "Slim Fit Indigo Jeans", category: "Apparel", brand: "DenimCo", size: "32", color: "Blue", description: "Stretch denim jeans for daily wear.", store_name: "Urban Threadz", price: 1899, quantity: 10 },
-  { product_id: 4, name: "Oxford Leather Formal Shoes", category: "Footwear", brand: "MetroStep", size: "9", color: "Black", description: "Classic black lace-up formal shoes for office and events.", store_name: "Metro Footwear", price: 2499, quantity: 6 },
-  { product_id: 5, name: "Budget Derby Formal Shoes", category: "Footwear", brand: "WalkEasy", size: "8", color: "Brown", description: "Comfortable brown formal shoes under 1500.", store_name: "Metro Footwear", price: 1450, quantity: 12 },
-  { product_id: 6, name: "Canvas Everyday Sneakers", category: "Footwear", brand: "StreetRun", size: "9", color: "White", description: "Lightweight white canvas sneakers.", store_name: "Metro Footwear", price: 1299, quantity: 15 },
-  { product_id: 7, name: "Iced Caramel Latte", category: "Food & Beverage", brand: "Bean&Brew", size: "Regular", color: "Caramel", description: "Chilled espresso with milk and caramel syrup.", store_name: "Bean & Brew Cafe", price: 220, quantity: 30 },
-  { product_id: 8, name: "AirStride Running Shoes", category: "Sports", brand: "Stride", size: "9", color: "Blue", description: "Cushioned running shoes for road and treadmill.", store_name: "Stride Sports", price: 3299, quantity: 7 },
-  { product_id: 9, name: "Training Gym Duffel Bag", category: "Sports", brand: "Stride", size: "Medium", color: "Black", description: "Water-resistant gym bag with shoe compartment.", store_name: "Stride Sports", price: 1199, quantity: 9 },
-  { product_id: 10, name: "Dry-Fit Sports T-Shirt", category: "Sports", brand: "Stride", size: "XL", color: "Black", description: "Breathable black XL sports tee for workouts.", store_name: "Stride Sports", price: 899, quantity: 11 },
-  { product_id: 11, name: "Tailored Formal White Shirt", category: "Apparel", brand: "RaymondStyle", size: "40", color: "White", description: "Crisp cotton formal shirt for business wear.", store_name: "Classic Formals", price: 1699, quantity: 10 },
-  { product_id: 12, name: "Two-Piece Navy Blazer Set", category: "Apparel", brand: "RaymondStyle", size: "42", color: "Navy", description: "Formal navy blazer with matching trousers.", store_name: "Classic Formals", price: 6499, quantity: 4 },
-  { product_id: 13, name: "Executive Leather Formal Shoes", category: "Footwear", brand: "ClassicStep", size: "9", color: "Black", description: "Polished leather formal shoes.", store_name: "Classic Formals", price: 2999, quantity: 5 },
-  { product_id: 14, name: "Wireless Noise-Cancelling Headphones", category: "Electronics", brand: "SoundPro", size: "One Size", color: "Black", description: "Over-ear Bluetooth headphones with 30-hour battery.", store_name: "TechZone Electronics", price: 4499, quantity: 8 },
-  { product_id: 15, name: "USB-C 65W Fast Charger", category: "Electronics", brand: "VoltMax", size: "Compact", color: "White", description: "Fast wall adapter for laptops and phones.", store_name: "TechZone Electronics", price: 1299, quantity: 20 },
-  { product_id: 16, name: "System Design Interview Guide", category: "Books & Stationery", brand: "TechPress", size: "Paperback", color: "Multi", description: "Architecture and system design reference book.", store_name: "PageTurner Books", price: 650, quantity: 15 },
-  { product_id: 17, name: "Classic Wooden Chess Set", category: "Toys & Kids", brand: "BrainPlay", size: "Standard", color: "Brown", description: "Foldable wooden chess board with magnetic pieces.", store_name: "WonderToys", price: 899, quantity: 10 },
-  { product_id: 18, name: "Masala Dosa & Filter Coffee Combo", category: "Food & Beverage", brand: "SpiceGarden", size: "Regular", color: "Golden", description: "Crispy dosa served with sambar, chutney, and coffee.", store_name: "Spice Garden Kitchen", price: 260, quantity: 25 },
+  { product_id: 1, name: "Black Cotton T-Shirt", category: "Apparel", brand: "Trends", size: "XL", color: "Black", description: "Soft cotton black XL T-shirt for daily wear.", store_name: "Trends Fashion", price: 699, quantity: 14 },
+  { product_id: 2, name: "Formal Black Shoes", category: "Footwear", brand: "Bata", size: "9", color: "Black", description: "Classic black formal shoes for office.", store_name: "Bata Shoes", price: 1450, quantity: 12 },
+  { product_id: 3, name: "Masala Chai & Bun", category: "Food & Beverage", brand: "ChaiPoint", size: "Regular", color: "Brown", description: "Hot ginger masala chai with butter bun.", store_name: "Chai Point", price: 120, quantity: 30 },
+  { product_id: 4, name: "Analog Leather Watch", category: "Accessories", brand: "Titan", size: "Standard", color: "Black", description: "Water-resistant wrist watch with leather strap.", store_name: "Titan Watch", price: 2499, quantity: 8 },
+  { product_id: 5, name: "Festive Cotton Kurta", category: "Apparel", brand: "Manyavar", size: "L", color: "Cream", description: "Light cotton kurta for family functions.", store_name: "Manyavar Store", price: 1999, quantity: 10 },
+  { product_id: 6, name: "Running Sports Shoes", category: "Sports", brand: "Puma", size: "9", color: "Blue", description: "Lightweight running shoes for morning walks.", store_name: "Puma Sports", price: 3299, quantity: 7 },
+  { product_id: 7, name: "Wireless Headphones", category: "Electronics", brand: "Croma", size: "One Size", color: "Black", description: "Bluetooth headphones with long battery.", store_name: "Croma Electronics", price: 2499, quantity: 9 },
+  { product_id: 8, name: "Special Veg Thali", category: "Food & Beverage", brand: "Haldiram", size: "Full", color: "Multi", description: "Complete North Indian meal with sweets.", store_name: "Haldiram Food", price: 280, quantity: 25 },
 ];
 
 const floorById = Object.fromEntries(FLOORS.map((f) => [f.id, f]));
@@ -311,7 +322,6 @@ export function localCalculateRoute(checkpointQr, storeId) {
     throw new Error(`Store with id ${storeId} was not found.`);
   }
 
-  // Build adjacency list
   const adj = new Map();
   for (const n of NODES) adj.set(n.id, []);
   for (const e of EDGES) {
@@ -321,7 +331,6 @@ export function localCalculateRoute(checkpointQr, storeId) {
     }
   }
 
-  // Dijkstra
   const start = cp.map_node_id;
   const target = store.entrance_node_id;
   const dist = new Map();

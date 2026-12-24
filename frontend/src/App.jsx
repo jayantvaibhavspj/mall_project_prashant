@@ -14,7 +14,6 @@ function FloorMapSvg({ floorMap, pathNodeIds }) {
   const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const pathSet = new Set(pathNodeIds);
 
-  // Determine which intra-floor edges are part of the computed path
   const pathEdgeKeys = new Set();
   for (let i = 0; i < pathNodeIds.length - 1; i++) {
     const a = pathNodeIds[i];
@@ -34,7 +33,6 @@ function FloorMapSvg({ floorMap, pathNodeIds }) {
         role="img"
         aria-label={`Floor map for ${floor.label}`}
       >
-        {/* Draw all walkable edges */}
         {edges.map((edge) => {
           const u = nodeById[edge.from_node_id];
           const v = nodeById[edge.to_node_id];
@@ -54,7 +52,6 @@ function FloorMapSvg({ floorMap, pathNodeIds }) {
           );
         })}
 
-        {/* Draw nodes */}
         {nodes.map((node) => {
           const onPath = pathSet.has(node.id);
           const isOrigin = pathNodeIds[0] === node.id;
@@ -83,6 +80,8 @@ function FloorMapSvg({ floorMap, pathNodeIds }) {
             stroke = "#123ba6";
           }
 
+          const labelY = node.y > 320 ? node.y + 26 : node.y - 18;
+
           return (
             <g key={node.id}>
               <circle
@@ -95,7 +94,7 @@ function FloorMapSvg({ floorMap, pathNodeIds }) {
               />
               <text
                 x={node.x}
-                y={node.y - 18}
+                y={labelY}
                 textAnchor="middle"
                 fontSize="12"
                 fontWeight={onPath ? "700" : "500"}
@@ -121,8 +120,7 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedFloor, setSelectedFloor] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState("stores");
   const [products, setProducts] = useState([]);
   const [stores, setStores] = useState([]);
   const [loadingSearch, setLoadingSearch] = useState(false);
@@ -169,7 +167,6 @@ export default function App() {
         q: overrides.q !== undefined ? overrides.q : query,
         category: overrides.category !== undefined ? overrides.category : selectedCategory,
         floorCode: overrides.floorCode !== undefined ? overrides.floorCode : selectedFloor,
-        maxPrice: overrides.maxPrice !== undefined ? overrides.maxPrice : maxPrice,
       });
       setProducts(data.products);
       setStores(data.stores);
@@ -186,12 +183,16 @@ export default function App() {
     runSearch();
   }
 
-  function applyQuickExample(qText, priceText = "") {
+  function applyQuickExample(qText) {
     setQuery(qText);
-    setMaxPrice(priceText);
     setSelectedCategory("");
     setSelectedFloor("");
-    runSearch({ q: qText, maxPrice: priceText, category: "", floorCode: "" });
+    runSearch({ q: qText, category: "", floorCode: "" });
+  }
+
+  function handleFloorPill(code) {
+    setSelectedFloor(code);
+    runSearch({ floorCode: code });
   }
 
   async function startNavigation(storeObj) {
@@ -208,7 +209,6 @@ export default function App() {
       const route = await calculateRoute(qrCode, storeId);
       setRouteResult(route);
 
-      // Load floor maps for every floor traversed in this route
       const uniqueFloorIds = [...new Set(route.path_nodes.map((n) => n.floor_id))];
       const missingIds = uniqueFloorIds.filter((fid) => !floorMaps[fid]);
       if (missingIds.length > 0) {
@@ -229,16 +229,32 @@ export default function App() {
     }
   }
 
-  const showProducts = activeTab === "all" || activeTab === "products";
-  const showStores = activeTab === "all" || activeTab === "stores";
+  // Group stores by floor for clean floor-by-floor browsing
+  const floorOrder = floors.length
+    ? floors
+    : [
+        { id: 1, floor_number: 0, label: "Ground Floor", code: "G" },
+        { id: 2, floor_number: 1, label: "First Floor", code: "F1" },
+        { id: 3, floor_number: 2, label: "Second Floor", code: "F2" },
+      ];
+
+  const groupedStores = floorOrder
+    .map((fl) => ({
+      floor: fl,
+      items: stores.filter((st) => st.floor_code === fl.code),
+    }))
+    .filter((group) => group.items.length > 0);
+
+  const showStores = activeTab === "stores" || activeTab === "all";
+  const showProducts = activeTab === "products" || activeTab === "all";
 
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <h1>SmartMall Product Finder and Indoor Navigation</h1>
+          <h1>SmartMall Store Finder and Indoor Navigation</h1>
           <p>
-            Search for products or stores, pick your nearest QR sign, and follow step-by-step directions.
+            Pick a store or floor, choose your nearest QR sign, and follow step-by-step directions.
           </p>
         </div>
         {mall && (
@@ -250,10 +266,10 @@ export default function App() {
 
       {/* Search & Filter Panel */}
       <section className="search-panel">
-        <form className="search-row" onSubmit={handleSearchSubmit}>
+        <form className="search-row-stores" onSubmit={handleSearchSubmit}>
           <input
             type="text"
-            placeholder="Search products or stores (e.g. black XL t-shirt, formal shoes, TechZone)"
+            placeholder="Search store name or category (e.g. Bata Shoes, Haldiram Food, Croma)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -285,31 +301,27 @@ export default function App() {
               </option>
             ))}
           </select>
-          <input
-            type="number"
-            min="0"
-            placeholder="Max Price (Rs)"
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-          />
           <button type="submit" className="btn btn-primary" disabled={loadingSearch}>
             {loadingSearch ? "Searching..." : "Search"}
           </button>
         </form>
 
         <div className="quick-prompts">
-          <span>Try quick examples:</span>
-          <button type="button" className="chip" onClick={() => applyQuickExample("black xl t-shirt")}>
-            black XL T-shirt
+          <span>Quick stores:</span>
+          <button type="button" className="chip" onClick={() => applyQuickExample("Bata Shoes")}>
+            Bata Shoes
           </button>
-          <button type="button" className="chip" onClick={() => applyQuickExample("formal shoes", "1500")}>
-            formal shoes under Rs 1500
+          <button type="button" className="chip" onClick={() => applyQuickExample("Haldiram Food")}>
+            Haldiram Food
           </button>
-          <button type="button" className="chip" onClick={() => applyQuickExample("headphones")}>
-            wireless headphones
+          <button type="button" className="chip" onClick={() => applyQuickExample("Croma Electronics")}>
+            Croma Electronics
+          </button>
+          <button type="button" className="chip" onClick={() => applyQuickExample("PVR Cinema")}>
+            PVR Cinema
           </button>
           <button type="button" className="chip" onClick={() => applyQuickExample("")}>
-            Show all items
+            Show all stores
           </button>
         </div>
       </section>
@@ -430,37 +442,103 @@ export default function App() {
         </section>
       )}
 
-      {/* Results Tabs */}
-      <div className="tabs">
-        <button
-          type="button"
-          className={`tab-btn ${activeTab === "all" ? "active" : ""}`}
-          onClick={() => setActiveTab("all")}
-        >
-          All ({products.length + stores.length})
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${activeTab === "products" ? "active" : ""}`}
-          onClick={() => setActiveTab("products")}
-        >
-          Products ({products.length})
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${activeTab === "stores" ? "active" : ""}`}
-          onClick={() => setActiveTab("stores")}
-        >
-          Stores ({stores.length})
-        </button>
+      {/* Floor Quick Filter + View Tabs */}
+      <div className="toolbar-row">
+        <div className="tabs">
+          <button
+            type="button"
+            className={`tab-btn ${activeTab === "stores" ? "active" : ""}`}
+            onClick={() => setActiveTab("stores")}
+          >
+            Stores ({stores.length})
+          </button>
+          <button
+            type="button"
+            className={`tab-btn ${activeTab === "all" ? "active" : ""}`}
+            onClick={() => setActiveTab("all")}
+          >
+            All ({stores.length + products.length})
+          </button>
+          <button
+            type="button"
+            className={`tab-btn ${activeTab === "products" ? "active" : ""}`}
+            onClick={() => setActiveTab("products")}
+          >
+            Products ({products.length})
+          </button>
+        </div>
+
+        <div className="floor-pills">
+          <button
+            type="button"
+            className={`chip ${selectedFloor === "" ? "chip-active" : ""}`}
+            onClick={() => handleFloorPill("")}
+          >
+            All Floors
+          </button>
+          {floorOrder.map((fl) => (
+            <button
+              key={fl.code}
+              type="button"
+              className={`chip ${selectedFloor === fl.code ? "chip-active" : ""}`}
+              onClick={() => handleFloorPill(fl.code)}
+            >
+              {fl.label} ({fl.code})
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Product Results */}
+      {/* Stores Section (Always on Top, Grouped Floor-by-Floor) */}
+      {showStores && (
+        <section style={{ marginBottom: 32 }}>
+          {groupedStores.length === 0 ? (
+            <div className="empty-box">No matching stores found. Try another name or clear filters.</div>
+          ) : (
+            <div className="floors-stack">
+              {groupedStores.map((group) => (
+                <div key={group.floor.code} className="floor-section">
+                  <div className="floor-section-head">
+                    <h2>
+                      {group.floor.label} ({group.floor.code})
+                    </h2>
+                    <span className="floor-count">{group.items.length} stores</span>
+                  </div>
+                  <div className="results-grid">
+                    {group.items.map((st) => (
+                      <article key={st.store_id} className="card">
+                        <div>
+                          <h3>{st.name}</h3>
+                          <div className="card-meta">{st.description}</div>
+                          <div className="badge-row">
+                            <span className="badge badge-green">{st.floor_label}</span>
+                            <span className="badge">{st.category}</span>
+                            <span className="badge">{st.section}</span>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          onClick={() => startNavigation(st)}
+                        >
+                          Navigate Me
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Product Results (Shown Below Stores) */}
       {showProducts && (
-        <section style={{ marginBottom: 28 }}>
+        <section>
           <h2 style={{ marginTop: 0 }}>Products</h2>
           {products.length === 0 ? (
-            <div className="empty-box">No matching products found. Try another keyword or clear your filters.</div>
+            <div className="empty-box">No matching products found.</div>
           ) : (
             <div className="results-grid">
               {products.map((item) => (
@@ -484,39 +562,6 @@ export default function App() {
                     type="button"
                     className="btn btn-primary"
                     onClick={() => startNavigation(item)}
-                  >
-                    Navigate Me
-                  </button>
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Store Results */}
-      {showStores && (
-        <section>
-          <h2 style={{ marginTop: 0 }}>Stores</h2>
-          {stores.length === 0 ? (
-            <div className="empty-box">No matching stores found.</div>
-          ) : (
-            <div className="results-grid">
-              {stores.map((st) => (
-                <article key={st.store_id} className="card">
-                  <div>
-                    <h3>{st.name}</h3>
-                    <div className="card-meta">{st.description}</div>
-                    <div className="badge-row">
-                      <span className="badge badge-green">{st.floor_label}</span>
-                      <span className="badge">{st.category}</span>
-                      <span className="badge">{st.section}</span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => startNavigation(st)}
                   >
                     Navigate Me
                   </button>
